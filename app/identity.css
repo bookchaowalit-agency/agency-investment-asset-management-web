@@ -1,0 +1,94 @@
+/*
+ * Identity layer (2026-12-11, DESIGN.md "Identity"). Loaded last.
+ * Investment & Asset Management is an engraved statement on deep green: dark page, cream type,
+ * brass rules and tabular mono figures, sans headings (no serif folio). Mark: the ledger tick.
+ */
+
+:root {
+  --inverse: #f0ecd7;
+  --inverse-ink: #14342a;
+  --brass: #c9a043;
+  --display: var(--sans);
+}
+::selection { color: #14342a; background: var(--brass); }
+
+/* Mark: ruled ledger page with a double total rule and a brass tick. */
+.inv-mark { flex: none; width: 44px; height: 44px; padding: 0; background: none; border: 0; }
+.inv-mark-plate { fill: var(--brass); }
+.inv-mark-inner { fill: #14342a; stroke: #14342a; }
+.inv-mark-rule { stroke: #5e8a74; stroke-width: 1.2; }
+.inv-mark-total { stroke: #f0ecd7; stroke-width: 1.2; }
+.inv-mark-tick { fill: none; stroke: var(--brass); stroke-width: 3; stroke-linecap: square; }
+
+/* Letterhead: brass double rule, engraved name, nav as a ruled statement header. */
+.ledger-shell .ledger-letterhead { padding-top: 22px; padding-bottom: 22px; border-bottom: 0; background: linear-gradient(var(--brass), var(--brass)) bottom / 100% 1px no-repeat, linear-gradient(var(--brass), var(--brass)) bottom 4px left 0 / 100% 1px no-repeat; }
+.ledger-shell .brand strong { font-family: var(--sans); font-size: 18px; font-weight: 700; letter-spacing: .02em; }
+.ledger-shell .brand small { font-size: 12px; letter-spacing: .08em; }
+.ledger-docref { color: var(--brass); letter-spacing: .3em; }
+.ledger-shell .site-header nav { gap: 0; }
+.ledger-shell .site-header nav a { padding: 0 16px; color: var(--ink); border-left: 1px solid #3f6152; font-variant-numeric: tabular-nums; }
+.ledger-shell .site-header nav a:first-child { border-left: 0; }
+.ledger-shell .site-header nav a:hover { color: var(--brass); text-decoration: underline double; text-underline-offset: 6px; }
+
+/* Type: sans headings in cream, brass mono figures. */
+.ledger-shell .hero h1 { font-family: var(--sans); font-weight: 700; letter-spacing: normal; }
+.ledger-kicker { color: var(--brass); letter-spacing: .18em; }
+.ledger-shell .ledger-account { border-bottom: 0; }
+.ledger-lines dd, .ledger-shell .ledger-items li strong { font-family: var(--sans); font-weight: 600; }
+.ledger-lines dt { color: var(--brass); }
+.ledger-items li > span { color: var(--brass); font-variant-numeric: tabular-nums; }
+
+/* Button: a brass coupon with an engraved inner rule. */
+.ledger-shell .primary-link { padding: 12px 22px; color: #14342a; background: var(--brass); border: 0; outline: 1px solid #14342a; outline-offset: -5px; }
+.ledger-shell .primary-link:hover { color: #14342a; background: #dcb45a; }
+.ledger-shell .primary-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.ledger-shell .status-badge { color: var(--ink); }
+.ledger-shell .pseo-home-link { color: var(--ink); }
+
+/* Hero art: the engraved rosette replaces the old summary box. */
+.inv-art svg { display: block; width: 100%; height: auto; }
+.inv-frame { fill: #0f2a21; stroke: var(--brass); stroke-width: 1.5; }
+.inv-frame-inner { fill: none; stroke: var(--brass); stroke-width: .6; stroke-dasharray: 2 3; }
+.inv-rosette ellipse { fill: none; stroke: #4f7a64; stroke-width: .8; }
+.inv-hub { fill: var(--brass); }
+.inv-ring { fill: none; stroke: var(--brass); stroke-width: .8; }
+.inv-arc { fill: none; stroke-width: 14; }
+.inv-arc-0, .inv-key-0 { stroke: var(--brass); fill: var(--brass); }
+.inv-arc-1, .inv-key-1 { stroke: #f0ecd7; fill: #f0ecd7; }
+.inv-arc-2, .inv-key-2 { stroke: #7fae93; fill: #7fae93; }
+.inv-arc-3, .inv-key-3 { stroke: #8a6a2a; fill: #8a6a2a; }
+.inv-arc { fill: none; }
+.inv-text { fill: #f0ecd7; font-family: var(--sans); font-size: 15px; font-weight: 600; }
+.inv-mono { fill: #b9c2ab; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; }
+.inv-leader { fill: none; stroke: #3f6152; }
+.inv-none { display: none; }
+.inv-rule { stroke: var(--brass); }
+.inv-tick { fill: none; stroke: var(--brass); stroke-width: 2.2; }
+.ledger-shell .ledger-summary .artifact-caption { margin-top: 12px; color: var(--muted); }
+
+/* Section headings: a brass reference chip and a double-ruled total under the heading. */
+.ledger-block { border-bottom: 1px solid #3f6152; }
+.ledger-block-head { align-items: center; padding-bottom: 0; border-bottom: 0; }
+.ledger-block-head > span { color: var(--brass); background: transparent; border: 1px solid var(--brass); letter-spacing: .12em; }
+.ledger-block-head h2, .ledger-shell .flow-section h2 { display: inline-block; padding-bottom: 8px; font-family: var(--sans); font-weight: 700; border-bottom: 4px double var(--brass); }
+.ledger-shell .ledger-block-head + * { margin-top: 22px; }
+.ledger-lines > div { border-bottom-color: #2f5244; }
+.ledger-schedule { background: #0f2a21; border-color: #3f6152; border-top: 2px solid var(--brass); }
+
+/* Closing balance: the cream card reads as the certificate. */
+.ledger-shell .ledger-closing .readiness-note { color: #14342a; background: #f0ecd7; border-top: 6px double #14342a; }
+.ledger-shell .readiness-note p { color: #2c4a3f; }
+.ledger-shell .readiness-note a:focus-visible { outline-color: #14342a; }
+
+.ledger-shell .ledger-footer { border-top: 0; background: linear-gradient(var(--brass), var(--brass)) top / 100% 1px no-repeat, linear-gradient(var(--brass), var(--brass)) top 4px left 0 / 100% 1px no-repeat; padding-top: 20px; }
+.ledger-end { color: var(--brass); letter-spacing: .3em; }
+.ledger-shell .site-links a { color: var(--ink); }
+
+@media (max-width: 650px) {
+  .ledger-shell .site-header nav a { padding: 0 10px; }
+  .inv-art text { display: none; }
+}
+
+/* Service pages: same mark and brass-ruled header. */
+.pseo-header { border-bottom: 3px double var(--brass); }
+.pseo-hero h1 { font-family: var(--sans); font-weight: 700; }

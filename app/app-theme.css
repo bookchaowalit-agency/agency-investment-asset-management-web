@@ -4,14 +4,16 @@
  */
 
 :root {
-  --color-bg: #f0ecd7;
-  --color-surface: #dfe2c8;
-  --color-fg: #17362d;
-  --color-fg-muted: #566659;
-  --color-accent: #b38326;
+  --color-bg: #14342a; /* 2026-12-11: deep green page, off the cream shared with governance/legal */
+  --color-surface: #1c4236;
+  --color-fg: #f0ecd7;
+  --color-fg-muted: #b9c2ab; /* 7.3:1 on bg, 6.0:1 on panel */
+  --color-accent: #c9a043; /* brass: 5.5:1 on bg, 4.6:1 on panel */
   --color-accent-fg: #14342a;
-  --color-border: #b1b59b;
-  --color-focus: #17362d; /* the focus ring is --ink: ux-floor.css falls back to it */
+  --color-border: #5e8a74; /* 3.4:1 on bg */
+  --color-focus: #c9a043;
+  --focus: #c9a043;
+  --accent-text: #c9a043;
 
   /* next/font/local exposes the renamed Noto faces as these variables. */
   --font-sans: var(--font-sans-thai), Arial, sans-serif;
