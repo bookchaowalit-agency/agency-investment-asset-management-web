@@ -1,0 +1,22 @@
+/*
+ * Investment & Asset Management visual world (deep green / brass / ledger paper), expressed in the design-floor token names.
+ * Loaded after design-floor/tokens.css, which stays an unchanged copy (ADR-0007).
+ */
+
+:root {
+  --color-bg: #f0ecd7;
+  --color-surface: #dfe2c8;
+  --color-fg: #17362d;
+  --color-fg-muted: #566659;
+  --color-accent: #b38326;
+  --color-accent-fg: #14342a;
+  --color-border: #b1b59b;
+  --color-focus: #17362d; /* the focus ring is --ink: ux-floor.css falls back to it */
+
+  /* next/font/local exposes the renamed Noto faces as these variables. */
+  --font-sans: var(--font-sans-thai), Arial, sans-serif;
+  --font-serif: var(--font-serif-thai), Georgia, "Times New Roman", serif;
+  /* The original mono stack for Latin; Thai glyphs the monospace font lacks fall through to the Thai face
+     after it, not to an OS font. */
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace, var(--font-sans-thai);
+}
