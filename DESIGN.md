@@ -42,3 +42,14 @@ Vendored `app/design-floor/tokens.css` (header `css-vars` 1.0.0, แก้ไม
 | `--font-mono` | SFMono / Consolas / Liberation Mono / monospace ของระบบ แล้วต่อด้วย Noto Sans Thai | ตัวไทยในป้าย mono ใช้ Noto เมื่อ monospace ของระบบไม่มีตัวไทย ซึ่งเป็นกรณีปกติ |
 
 Dark mode: ไม่มี (visual world นี้มีธีมเดียว) Waivers: ไม่มี
+
+## Page structure
+
+หน้าแรกเป็น statement ของ capital ledger: หัวจดหมายมีเลข statement, account head แล้วตามด้วยบล็อกบัญชีที่คั่นด้วยเส้นคู่
+
+- letterhead: แบรนด์ซ้าย "STATEMENT / 09" กลาง เมนูขวา ใต้เป็นเส้นคู่
+- account head: promise (h1), thesis, CTA และสถานะทางซ้าย; artifact capital ledger เป็นกล่องสรุปทางขวา
+- L-01: buyer / offer / สถานะ / โจทย์ เป็นบรรทัด statement (ป้ายซ้าย ค่าขวา); ข้อความยาวชิดซ้าย
+- L-02 (#offer): offerDetail เป็นคำบรรยาย, scope เป็น line item มีเส้นจุดนำไปหาเลข 2.1–2.4, asset และ fit เป็นบรรทัดต่อ
+- SCHEDULE A (#flow): flow diagram อยู่ในกรอบตาราง
+- CLOSING (#readiness): เหมือนยอดปิดบัญชี ข้อความซ้าย กล่อง readiness สีเขียวเข้มขวา; footer ปิดด้วย "END OF STATEMENT"
