@@ -237,3 +237,66 @@ a { color: inherit; }
   .flow-section { padding: 67px 0; }
   .flow-section h2 { font-size: clamp(37px, 12vw, 62px); }
 }
+
+/*
+ * Page structure: a capital ledger statement (2026-12-11). Letterhead with a statement reference, an account
+ * head (promise + the ledger artifact as the summary box), then ruled statement blocks: each block has a
+ * reference (L-01 to L-04, numbering only), statement lines with the label left and the value right, scope
+ * as numbered line items with dotted leaders, ruled double lines between blocks, and readiness as the closing
+ * balance. Scoped to .ledger-shell so the service pages keep their layout.
+ */
+.ledger-shell { background: var(--bg); }
+.ledger-shell .ledger-letterhead { display: grid; grid-template-columns: auto 1fr auto; align-items: center; border-bottom: 3px double var(--ink); }
+.ledger-docref { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 12px; line-height: 1.6; text-align: center; }
+.ledger-shell .ledger { width: min(100%, 1240px); }
+.ledger-shell .ledger-account { grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); min-height: 0; gap: clamp(28px, 5vw, 72px); align-items: start; padding: clamp(44px, 6vw, 84px) 0 clamp(44px, 6vw, 72px); border-bottom: 3px double var(--ink); }
+.ledger-shell .ledger-summary { min-height: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
+.ledger-shell .ledger-summary::before { display: none; }
+.ledger-shell .ledger-summary .artifact { min-height: 0; background: var(--panel); border: 1px solid var(--ink); border-top-width: 4px; }
+.ledger-shell .ledger-summary .ledger-head { border-bottom-color: var(--ink); }
+.ledger-shell .ledger-summary .ledger-row i { background: var(--ink); }
+
+.ledger-block { display: grid; grid-template-columns: minmax(0, 1fr); padding: clamp(40px, 5vw, 64px) 0; border-bottom: 3px double var(--ink); }
+.ledger-block > * { min-width: 0; }
+.ledger-block-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; padding-bottom: 16px; border-bottom: 1px solid var(--ink); }
+.ledger-block-head > span { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; color: var(--inverse-ink); background: var(--inverse); font-family: var(--mono); font-size: 12px; line-height: 1.6; }
+.ledger-block-head h2, .ledger-shell .flow-section h2 { max-width: none; margin: 0; font-family: var(--serif); font-size: clamp(26px, 3vw, 40px); font-weight: 600; letter-spacing: normal; line-height: 1.35; overflow-wrap: anywhere; }
+.ledger-narrative { max-width: 760px; margin: 18px 0 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
+
+.ledger-lines { margin: 0; }
+.ledger-lines > div { display: grid; grid-template-columns: minmax(150px, .34fr) minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ledger-lines > div:last-child { border-bottom: 0; }
+.ledger-lines dt { color: var(--muted); font-family: var(--mono); font-size: 13px; line-height: 1.6; }
+.ledger-lines dd { margin: 0; font-family: var(--serif); font-size: clamp(17px, 1.6vw, 21px); font-weight: 600; line-height: 1.6; text-align: right; overflow-wrap: anywhere; }
+.ledger-items ol { margin: 0; padding: 0; list-style: none; }
+.ledger-items li { display: flex; align-items: baseline; gap: 12px; padding: 4px 0; }
+/* Dotted leader between the line item and its number, as on a printed statement. */
+.ledger-items li::before { order: 1; flex: 1; min-width: 24px; border-bottom: 1px dotted var(--muted); content: ''; }
+.ledger-items li strong { order: 0; font-weight: 600; text-align: left; }
+.ledger-items li > span { order: 2; color: var(--muted); font-family: var(--mono); font-size: 13px; font-weight: 400; }
+
+.ledger-shell .ledger-block.flow-section { display: grid; gap: 0; }
+/* No side padding or border: the flow diagram keeps the full column width, so its layout switch is unchanged. */
+.ledger-schedule { margin-top: 22px; padding-top: 18px; border-top: 2px solid var(--ink); }
+
+.ledger-closing { border-bottom: 0; }
+.ledger-closing-body { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 64px); align-items: start; padding-top: 22px; }
+.ledger-closing-body > * { min-width: 0; }
+.ledger-closing-body > p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+.ledger-shell .ledger-closing .readiness-note { border-top: 4px double var(--inverse-ink); }
+
+.ledger-shell .ledger-footer { border-top: 3px double var(--ink); }
+
+@media (max-width: 900px) {
+  .ledger-shell .ledger-account { grid-template-columns: 1fr; }
+  .ledger-closing-body { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .ledger-shell .ledger-letterhead { grid-template-columns: 1fr; }
+  .ledger-docref { text-align: left; }
+  .ledger-lines > div { grid-template-columns: 1fr; gap: 4px; }
+  .ledger-lines dd, .ledger-lines .ledger-long dd { justify-self: start; text-align: left; }
+}
+.ledger-shell .ledger-letterhead { width: min(100%, 1240px); }
+.ledger-lines .ledger-long dd { justify-self: stretch; font-weight: 400; text-align: left; }
+.ledger-shell .ledger-items li strong { font-family: var(--serif); font-size: clamp(17px, 1.6vw, 21px); font-weight: 600; letter-spacing: normal; line-height: 1.6; }
