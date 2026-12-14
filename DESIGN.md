@@ -30,14 +30,14 @@ Vendored `app/design-floor/tokens.css` (header `css-vars` 1.0.0, แก้ไม
 
 | Token | ค่า | หมายเหตุ |
 |---|---|---|
-| `--color-bg` | `#14342a` | พื้นหลังเขียวเข้ม (`--bg`) 2026-12-11: เดิม `#f0ecd7` ครีม ซ้ำกับ governance/legal |
-| `--color-surface` | `#1c4236` | panel (`--panel`) |
-| `--color-fg` | `#f0ecd7` | ตัวอักษรหลักสีครีม (`--ink`) 11.4:1 บนพื้นหลัง, 9.4:1 บน panel |
-| `--color-fg-muted` | `#b9c2ab` | ตัวอักษรรอง (`--muted`) 7.3:1 บนพื้นหลัง, 6.0:1 บน panel |
-| `--color-accent` | `#c9a043` | ทองเหลือง (`--accent`, `--accent-text`) 5.5:1 บนพื้นหลัง, 4.6:1 บน panel |
-| `--color-accent-fg` | `#14342a` | ตัวอักษรบนปุ่มทองเหลือง 5.5:1 |
-| `--color-border` | `#5e8a74` | เส้น (`--line`) 3.4:1 |
-| `--color-focus` | `#c9a043` | focus ring ทองเหลือง 5.5:1 บนพื้นหลัง (เกณฑ์ ≥ 3:1) |
+| `--color-bg` | `#f0ecd7` | พื้นหลัง (`--bg`) |
+| `--color-surface` | `#dfe2c8` | panel (`--panel`) |
+| `--color-fg` | `#17362d` | ตัวอักษรหลัก (`--ink`) 11.04:1 บนพื้นหลัง |
+| `--color-fg-muted` | `#566659` | ตัวอักษรรอง (`--muted`) 5.14:1 บนพื้นหลัง, 4.61:1 บน panel |
+| `--color-accent` | `#b38326` | สีเน้น (`--accent`) |
+| `--color-accent-fg` | `#14342a` | ตัวอักษรบนพื้นสีเน้น 3.98:1 (ยังไม่มีหน้าไหนใช้) |
+| `--color-border` | `#b1b59b` | เส้น (`--line`) |
+| `--color-focus` | `#17362d` | focus ring ใช้ `--ink` ตาม ux-floor.css, 11.04:1 บนพื้นหลัง (เกณฑ์ ≥ 3:1) |
 | `--font-sans` / `--font-serif` | Noto Sans Thai / Noto Serif Thai ผ่าน `next/font/local` | |
 | `--font-mono` | SFMono / Consolas / Liberation Mono / monospace ของระบบ แล้วต่อด้วย Noto Sans Thai | ตัวไทยในป้าย mono ใช้ Noto เมื่อ monospace ของระบบไม่มีตัวไทย ซึ่งเป็นกรณีปกติ |
 
@@ -47,22 +47,9 @@ Dark mode: ไม่มี (visual world นี้มีธีมเดียว
 
 หน้าแรกเป็น statement ของ capital ledger: หัวจดหมายมีเลข statement, account head แล้วตามด้วยบล็อกบัญชีที่คั่นด้วยเส้นคู่
 
-- letterhead: แบรนด์ซ้าย "STATEMENT / 09" กลาง เมนูขวา ใต้เป็นเส้นคู่
+- letterhead: แบรนด์ซ้าย "NO. 09" กลาง เมนูขวา ใต้เป็นเส้นคู่
 - account head: promise (h1), thesis, CTA และสถานะทางซ้าย; artifact capital ledger เป็นกล่องสรุปทางขวา
-- L-01: buyer / offer / สถานะ / โจทย์ เป็นบรรทัด statement (ป้ายซ้าย ค่าขวา); ข้อความยาวชิดซ้าย
+- L-01: buyer / offer / สถานะ เป็นบรรทัด statement (ป้ายซ้าย ค่าขวา); problem เป็นคำบรรยายใต้บรรทัด
 - L-02 (#offer): offerDetail เป็นคำบรรยาย, scope เป็น line item มีเส้นจุดนำไปหาเลข 2.1–2.4, asset และ fit เป็นบรรทัดต่อ
-- SCHEDULE A (#flow): flow diagram อยู่ในกรอบตาราง
-- CLOSING (#readiness): เหมือนยอดปิดบัญชี ข้อความซ้าย กล่อง readiness สีเขียวเข้มขวา; footer ปิดด้วย "END OF STATEMENT"
-
-## Identity (รอบ 2, 2026-12-11)
-
-แยกออกจาก governance และ legal (เดิมกระดาษครีม + serif): เว็บนี้เป็นใบแสดงรายการแบบพิมพ์แกะลายบนพื้นเขียวเข้ม ไฟล์ `app/identity.css` (โหลดท้ายสุด) และ `components/identity.tsx`
-
-- พื้นเขียวเข้ม `#14342a` ตัวอักษรครีม เส้นและตัวเลขสีทองเหลือง (ค่าในตาราง Tokens)
-- ตัวอักษร: หัวข้อใช้ Noto Sans Thai ตัวหนา แทน serif; ตัวเลขอ้างอิงเป็น mono ทองเหลือง
-- โลโก้: ledger tick — หน้าบัญชีมีเส้น เส้นคู่ยอดรวม และเครื่องหมายถูกทองเหลือง (SVG)
-- เมนู: แบ่งช่องด้วยเส้นตั้งแบบหัวตาราง hover ขีดเส้นใต้คู่; ปุ่มหลัก: คูปองทองเหลืองมีเส้นในแกะลาย ตัวอักษรเขียวเข้ม
-- หัวข้อ section: ชิปอ้างอิงกรอบทองเหลือง (L-01, SCHEDULE A …) และ h2 มีเส้นคู่ใต้ (แบบยอดรวม)
-- ภาพหลัก: ลาย guilloche แบบใบหุ้น/ธนบัตร มีวงแบ่ง 4 ส่วนตาม scope พร้อม legend และแถบบัญชี THESIS / RISK / GOVERNANCE / OPERATIONS; ไม่มีตัวเลขหรือสัดส่วนใด ๆ (`aria-hidden`)
-- การ์ด readiness เป็นใบรับรองสีครีมบนพื้นเขียว
-- OG card ยังใช้สีเดิมจาก `lib/site.ts` (ไม่ได้แก้ copy/metadata)
+- L-03 (#flow): flow diagram ใต้เส้นหัวตาราง กว้างเต็มคอลัมน์เท่าเดิม
+- L-04 (#readiness): เหมือนยอดปิดบัญชี ข้อความซ้าย กล่อง readiness สีเขียวเข้มขวา

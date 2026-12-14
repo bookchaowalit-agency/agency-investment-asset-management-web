@@ -241,7 +241,7 @@ a { color: inherit; }
 /*
  * Page structure: a capital ledger statement (2026-12-11). Letterhead with a statement reference, an account
  * head (promise + the ledger artifact as the summary box), then ruled statement blocks: each block has a
- * reference (L-01, L-02, SCHEDULE A, CLOSING), statement lines with the label left and the value right, scope
+ * reference (L-01 to L-04, numbering only), statement lines with the label left and the value right, scope
  * as numbered line items with dotted leaders, ruled double lines between blocks, and readiness as the closing
  * balance. Scoped to .ledger-shell so the service pages keep their layout.
  */
@@ -250,7 +250,6 @@ a { color: inherit; }
 .ledger-docref { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 12px; line-height: 1.6; text-align: center; }
 .ledger-shell .ledger { width: min(100%, 1240px); }
 .ledger-shell .ledger-account { grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); min-height: 0; gap: clamp(28px, 5vw, 72px); align-items: start; padding: clamp(44px, 6vw, 84px) 0 clamp(44px, 6vw, 72px); border-bottom: 3px double var(--ink); }
-.ledger-kicker { margin: 0 0 18px; color: var(--muted); font-family: var(--mono); font-size: 12px; line-height: 1.6; }
 .ledger-shell .ledger-summary { min-height: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
 .ledger-shell .ledger-summary::before { display: none; }
 .ledger-shell .ledger-summary .artifact { min-height: 0; background: var(--panel); border: 1px solid var(--ink); border-top-width: 4px; }
@@ -277,7 +276,8 @@ a { color: inherit; }
 .ledger-items li > span { order: 2; color: var(--muted); font-family: var(--mono); font-size: 13px; font-weight: 400; }
 
 .ledger-shell .ledger-block.flow-section { display: grid; gap: 0; }
-.ledger-schedule { margin-top: 22px; padding: 18px; background: color-mix(in srgb, var(--panel) 55%, var(--bg)); border: 1px solid var(--line); border-top: 2px solid var(--ink); }
+/* No side padding or border: the flow diagram keeps the full column width, so its layout switch is unchanged. */
+.ledger-schedule { margin-top: 22px; padding-top: 18px; border-top: 2px solid var(--ink); }
 
 .ledger-closing { border-bottom: 0; }
 .ledger-closing-body { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 64px); align-items: start; padding-top: 22px; }
@@ -286,7 +286,6 @@ a { color: inherit; }
 .ledger-shell .ledger-closing .readiness-note { border-top: 4px double var(--inverse-ink); }
 
 .ledger-shell .ledger-footer { border-top: 3px double var(--ink); }
-.ledger-end { width: 100%; color: var(--muted); text-align: center; }
 
 @media (max-width: 900px) {
   .ledger-shell .ledger-account { grid-template-columns: 1fr; }
@@ -297,7 +296,6 @@ a { color: inherit; }
   .ledger-docref { text-align: left; }
   .ledger-lines > div { grid-template-columns: 1fr; gap: 4px; }
   .ledger-lines dd, .ledger-lines .ledger-long dd { justify-self: start; text-align: left; }
-  .ledger-schedule { padding: 12px; }
 }
 .ledger-shell .ledger-letterhead { width: min(100%, 1240px); }
 .ledger-lines .ledger-long dd { justify-self: stretch; font-weight: 400; text-align: left; }

@@ -7,7 +7,6 @@ import './design-floor/tokens.css';
 import './app-theme.css';
 import './globals.css';
 import './ux-floor.css';
-import './identity.css';
 
 const notoSansThai = localFont({
   src: [
