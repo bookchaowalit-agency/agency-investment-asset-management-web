@@ -3,20 +3,27 @@ export const site = {
   "slug": "investment-asset-management",
   "name": "Investment & Asset Management",
   "thaiName": "การลงทุนและจัดการสินทรัพย์",
-  "buyer": "Capital owner, family office และ institutional partner",
-  "promise": "จัดสรรทุนไปยังสินทรัพย์และกิจการที่มีข้อมูล ความเสี่ยง และ governance รองรับ",
-  "problem": "การจัดสรรทุนยังเชื่อม thesis, risk, governance และ portfolio operations ไม่ครบ",
-  "offer": "Investment operating model (future)",
-  "offerDetail": "วางกรอบ portfolio diligence, decision record และ operating model ก่อนรับหรือจัดการทุน",
-  "fit": "หน้า portfolio สำหรับความสามารถในอนาคต ยังไม่มีการชักชวนลงทุนหรือจัดการเงินของบุคคลอื่น",
-  "cta": "ดู future capability",
+  "buyer": "เจ้าของเงินทุน family office และพันธมิตรสถาบัน",
+  "promise": "ตัดสินใจลงทุนโดยมีเหตุผลและความเสี่ยงบันทึกไว้ครบ",
+  "problem": "เหตุผลที่ลงทุน ความเสี่ยง ผู้มีอำนาจตัดสิน และการติดตามผล มักเก็บแยกกันจนย้อนดูไม่ได้",
+  "offer": "วางระบบตัดสินใจลงทุนของคุณเอง",
+  "offerDetail": "วางวิธีตรวจข้อมูลก่อนลงทุน วิธีบันทึกการตัดสินใจ และรอบติดตามผล เราไม่รับหรือจัดการเงินของคุณ",
+  "fit": "ยังเป็นแผนในอนาคต ไม่ชักชวนลงทุน ไม่ให้คำแนะนำการลงทุน และไม่จัดการเงินของผู้อื่น",
+  "cta": "ดูว่าวางแผนทำอะไรไว้",
   "scope": [
     "Investment",
     "Capital allocation",
     "Funds",
     "Portfolio operations"
   ],
-  "asset": "Financial assets · AUM · portfolio ownership",
+  // Thai wording for the pages. `scope` stays ASCII: the social card font has no Thai glyphs.
+  "scopeLabels": [
+    "การลงทุน",
+    "การจัดสรรเงินทุน",
+    "กองทุน",
+    "การดูแลพอร์ตลงทุน"
+  ],
+  "asset": "สินทรัพย์ทางการเงินและกิจการที่ถือครองเอง",
   "stage": "P3",
   "status": "locked",
   "design": {
@@ -26,8 +33,8 @@ export const site = {
     "motif": "capitalledger",
     "world": "Capital allocation ledger",
     "material": "deep green / brass / ledger paper",
-    "thesis": "ทำให้ thesis, risk, governance และ portfolio operations อยู่ในบันทึกตัดสินใจเดียวกัน",
-    "artifactCaption": "Future capability preview — no investment solicitation or asset management.",
+    "thesis": "รวมเหตุผล ความเสี่ยง ผู้มีอำนาจตัดสิน และการติดตามผลไว้ในบันทึกเดียว",
+    "artifactCaption": "ภาพตัวอย่างแนวคิด ไม่ใช่การชักชวนลงทุนหรือรับจัดการเงิน",
     "colors": {
       "bg": "#f0ecd7",
       "ink": "#17362d",

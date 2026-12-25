@@ -16,7 +16,7 @@ Capital owner, family office และ institutional partner: a visitor who want
 ## What works today
 
 1. `/` shows the promise, the problem, the offer and its scope (Investment, Capital allocation, Funds, Portfolio operations) and a plain readiness
-   note ("future capability").
+   note ("แผนในอนาคต").
 2. `/services/investment-operating-model/` lists the workflow (4 steps), deliverables (4),
    evidence boundary (3) and readiness gate, with Service and BreadcrumbList JSON-LD.
 3. Builds are noindex with `Disallow: /` unless `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_SITE_INDEXABLE=true` are

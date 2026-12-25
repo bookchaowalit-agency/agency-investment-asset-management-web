@@ -300,3 +300,7 @@ a { color: inherit; }
 .ledger-shell .ledger-letterhead { width: min(100%, 1240px); }
 .ledger-lines .ledger-long dd { justify-self: stretch; font-weight: 400; text-align: left; }
 .ledger-shell .ledger-items li strong { font-family: var(--serif); font-size: clamp(17px, 1.6vw, 21px); font-weight: 600; letter-spacing: normal; line-height: 1.6; }
+
+/* Short lists the home page shows inside its statement rows. */
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { line-height: 1.75; overflow-wrap: anywhere; }
