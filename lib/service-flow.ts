@@ -3,7 +3,7 @@ import { pseoService } from '@/lib/pseo';
 import { CalendarClock, CircleHelp, FileText, Lightbulb } from '@lucide/icons';
 
 // The service workflow as a moving diagram. The captions are the pSEO workflow steps, so both pages stay in sync.
-const names = ['Question', 'Thesis', 'Cadence', 'Record'];
+const names = ['ตั้งคำถาม', 'จดเหตุผล', 'รอบทบทวน', 'ส่งตรวจ'];
 // Lucide icons (ISC), one per step
 const icons = [CircleHelp, Lightbulb, CalendarClock, FileText];
 

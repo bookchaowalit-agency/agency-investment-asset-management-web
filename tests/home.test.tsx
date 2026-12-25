@@ -19,7 +19,8 @@ describe("home page", () => {
     const html = renderToString(<Home />);
     expect(html.replace(/<[^>]*>/g, "")).toContain(esc(site.promise));
     expect(html).toContain(esc(site.offer));
-    for (const item of site.scope) expect(html.replace(/<[^>]*>/g, "")).toContain(esc(item));
+    expect(site.scopeLabels).toHaveLength(site.scope.length);
+    for (const item of site.scopeLabels) expect(html.replace(/<[^>]*>/g, "")).toContain(esc(item));
     expect(html).toContain("ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า");
     expect(html).toContain("ไม่มีชื่อหรือผลงานลูกค้า");
     // Internal stage codes, palette names and status tags stay off the public page.
@@ -42,7 +43,7 @@ describe("service page", () => {
       expect(html).toContain(esc(item));
     }
     expect(html).toContain(esc(pseoService.readiness));
-    expect(html).toContain("no inquiry intake");
+    expect(html).toContain("ยังไม่รับงานและไม่เก็บข้อมูลผ่านเว็บนี้");
     expect(html).toContain('type="application/ld+json"');
   });
 });
@@ -52,11 +53,13 @@ describe("services index and 404", () => {
     const html = renderToString(<ServicesPage />);
     expect(html).toContain(esc(pseoService.title));
     expect(html).toMatch(new RegExp(`href="/services/${pseoService.slug}/?"`));
-    expect(html).toContain("public-safe · no inquiry intake");
+    expect(html).toContain("ยังไม่รับงานและไม่เก็บข้อมูลผ่านเว็บนี้");
   });
 
   it("renders the Thai not-found copy", () => {
-    expect(renderToString(<NotFound />)).toContain("ไม่พบหน้านี้");
+    const html = renderToString(<NotFound />);
+    expect(html).toContain("ไม่พบหน้านี้");
+    expect(html).toContain('href="/"');
   });
 });
 
