@@ -10,7 +10,7 @@
 
 ## Signature artifact
 
-Future capability preview — no investment solicitation or asset management.
+ภาพตัวอย่างแนวคิด ไม่ใช่การชักชวนลงทุนหรือรับจัดการเงิน
 
 Artifact ใช้ geometry ที่อธิบายภาษาของ vertical นี้และทำหน้าที่เป็น evidence loom: buyer → problem → offer → readiness
 
@@ -50,6 +50,6 @@ Dark mode: ไม่มี (visual world นี้มีธีมเดียว
 - letterhead: แบรนด์ซ้าย "NO. 09" กลาง เมนูขวา ใต้เป็นเส้นคู่
 - account head: promise (h1), thesis, CTA และสถานะทางซ้าย; artifact capital ledger เป็นกล่องสรุปทางขวา
 - L-01: buyer / offer / สถานะ เป็นบรรทัด statement (ป้ายซ้าย ค่าขวา); problem เป็นคำบรรยายใต้บรรทัด
-- L-02 (#offer): offerDetail เป็นคำบรรยาย, scope เป็น line item มีเส้นจุดนำไปหาเลข 2.1–2.4, asset และ fit เป็นบรรทัดต่อ
+- L-02 (#offer): offerDetail เป็นคำบรรยาย, scope เป็น line item มีเส้นจุดนำไปหาเลข 2.1–2.4, สิ่งที่จะได้ และสิ่งที่เรายังไม่อ้าง เป็นบรรทัดต่อ
 - L-03 (#flow): flow diagram ใต้เส้นหัวตาราง กว้างเต็มคอลัมน์เท่าเดิม
 - L-04 (#readiness): เหมือนยอดปิดบัญชี ข้อความซ้าย กล่อง readiness สีเขียวเข้มขวา

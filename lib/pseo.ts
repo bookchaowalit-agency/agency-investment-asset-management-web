@@ -21,30 +21,30 @@ export type PseoService = Readonly<{
 export const pseoService: PseoService = {
   "kind": "service",
   "slug": "investment-operating-model",
-  "name": "Investment operating model (future)",
-  "title": "Investment Operating Model สำหรับการตัดสินใจทุนและ portfolio",
-  "description": "วางกรอบ portfolio diligence, decision record และ operating model ก่อนรับหรือจัดการทุน",
-  "intent": "ต้องการจัดโครงสร้าง thesis, risk, governance และ portfolio operations ให้ตรวจสอบได้",
-  "buyer": "Capital owner, family office และ institutional partner",
-  "context": "เป็น future capability สำหรับ operating model ยังไม่มีการชักชวนลงทุนหรือจัดการเงินของบุคคลอื่น",
+  "name": "วางระบบตัดสินใจลงทุนของคุณเอง",
+  "title": "ระบบบันทึกการตัดสินใจลงทุน สำหรับเจ้าของเงินทุน",
+  "description": "วางวิธีตรวจข้อมูลก่อนลงทุน วิธีบันทึกการตัดสินใจ และรอบติดตามผล เราไม่รับหรือจัดการเงินของคุณ",
+  "intent": "อยากให้ย้อนดูได้ว่าลงทุนเพราะอะไร เสี่ยงตรงไหน และใครเป็นคนตัดสิน",
+  "buyer": "เจ้าของเงินทุน family office และพันธมิตรสถาบัน",
+  "context": "เป็นแผนบริการวางระบบงาน ยังไม่เปิดรับงาน ไม่ชักชวนลงทุน และไม่จัดการเงินของผู้อื่น",
   "workflow": [
-    "กำหนด investment question และ decision rights",
-    "จัด thesis, risk, evidence และ monitoring assumption",
-    "ออกแบบ portfolio operating cadence และ escalation",
-    "ส่ง decision record ให้ capital owner ตรวจ"
+    "ตั้งคำถามการลงทุน และกำหนดว่าใครมีอำนาจตัดสิน",
+    "จดเหตุผล ความเสี่ยง หลักฐาน และสมมติฐานที่ต้องติดตาม",
+    "กำหนดรอบทบทวนพอร์ต และเรื่องไหนต้องแจ้งใคร",
+    "ส่งบันทึกการตัดสินใจให้เจ้าของเงินตรวจ"
   ],
   "deliverables": [
-    "investment decision boundary",
-    "thesis/risk/evidence register",
-    "portfolio operating cadence",
-    "governance และ review template"
+    "ขอบเขตว่าเรื่องไหนใครตัดสิน",
+    "ทะเบียนเหตุผล ความเสี่ยง และหลักฐาน",
+    "ปฏิทินทบทวนพอร์ต",
+    "แบบฟอร์มกำกับดูแลและทบทวน"
   ],
   "evidence": [
-    "ไม่อ้างผลตอบแทน, AUM, track record หรือการชักชวนลงทุน",
-    "ไม่รับข้อมูลบัญชีหรือ portfolio ส่วนบุคคลใน public site",
-    "กิจกรรมที่อยู่ภายใต้กฎกำกับต้องส่งต่อผู้มีใบอนุญาต"
+    "ไม่อ้างผลตอบแทน ขนาดเงินที่ดูแล หรือผลงานย้อนหลัง และไม่ชักชวนลงทุน",
+    "ไม่รับข้อมูลบัญชีหรือพอร์ตส่วนตัวผ่านเว็บนี้",
+    "งานที่กฎหมายกำกับต้องให้ผู้มีใบอนุญาตทำ"
   ],
-  "readiness": "ต้องมี investment lead, compliance/legal reviewer, capital boundary และ partner authorization ก่อนเปิด inquiry",
+  "readiness": "จะเปิดรับงานเมื่อมีผู้นำด้านการลงทุน ผู้ตรวจด้านกฎหมายและการกำกับดูแล ขอบเขตเรื่องเงินทุนที่ชัดเจน และการอนุญาตจากพันธมิตร",
   "agencySlug": "investment-asset-management",
   "agencyName": "Investment & Asset Management",
   "agencyThaiName": "การลงทุนและจัดการสินทรัพย์",
