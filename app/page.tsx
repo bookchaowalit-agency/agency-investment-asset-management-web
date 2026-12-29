@@ -9,7 +9,7 @@ import { FlowDiagram } from '@bookchaowalit/ui-flow-diagram';
 import '@bookchaowalit/ui-flow-diagram/styles.css';
 
 function Artifact() {
-  const labels = site.scope.slice(0, 4);
+  const labels = site.scopeLabels.slice(0, 4);
 
   switch (site.design.motif as string) {
     case 'editorial':
@@ -29,7 +29,7 @@ function Artifact() {
     case 'chambers':
       return <div className="artifact artifact-chambers" aria-hidden="true"><div className="chambers-seal">ก</div><div className="chambers-rule" /><strong>สิทธิ / หน้าที่ / ผู้รับผิดชอบ</strong><em>RIGHT / DUTY / OWNER</em><small>CAPABILITY FOLIO / FUTURE</small></div>;
     case 'capitalledger':
-      return <div className="artifact artifact-capitalledger" aria-hidden="true"><div className="ledger-head"><strong>CAPITAL LEDGER</strong><span>THESIS</span></div>{labels.slice(0, 3).map((label, index) => <div className="ledger-row" key={label}><span>0{index + 1}</span><strong>{label}</strong><i /></div>)}<small>risk / governance / operations</small></div>;
+      return <div className="artifact artifact-capitalledger" aria-hidden="true"><div className="ledger-head"><strong>CAPITAL LEDGER</strong><span>THESIS</span></div>{labels.slice(0, 3).map((label, index) => <div className="ledger-row" key={label}><span>0{index + 1}</span><strong>{label}</strong><i /></div>)}<small>ความเสี่ยง / การกำกับดูแล / การทำงาน</small></div>;
     case 'clinical':
       return <div className="artifact artifact-clinical" aria-hidden="true"><div className="clinical-pulse"><i /><i /><i /><i /><i /></div><strong>SAFETY FIRST / EVIDENCE NEXT</strong><small>qualified review boundary</small></div>;
     case 'architectural':
@@ -76,19 +76,19 @@ export default function HomePage() {
             </div>
             {/* No portfolio link here: the readiness note below holds the page's one link to it (pSEO plan). */}
             {locked ? <p className="locked-note">{site.fit}</p> : null}
-            <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
+            <Link className="pseo-home-link" href={servicePath}>ดูรายละเอียดบริการ <span aria-hidden="true">↗</span></Link>
           </div>
           <div className="hero-art ledger-summary">
             <Artifact />
-            <p className="artifact-caption" lang="en">{site.design.artifactCaption}</p>
+            <p className="artifact-caption">{site.design.artifactCaption}</p>
           </div>
         </section>
 
         <section className="ledger-block" aria-labelledby="ledger-summary-title">
-          <div className="ledger-block-head"><span aria-hidden="true">L-01</span><h2 id="ledger-summary-title">โจทย์ที่ต้องทำให้เห็นชัด</h2></div>
+          <div className="ledger-block-head"><span aria-hidden="true">L-01</span><h2 id="ledger-summary-title">ปัญหาที่อยากช่วยแก้</h2></div>
           <dl className="ledger-lines">
             <div><dt>สำหรับใคร</dt><dd>{site.buyer}</dd></div>
-            <div><dt>เริ่มจาก</dt><dd><LangText text={site.offer} /></dd></div>
+            <div><dt>บริการแรก</dt><dd><LangText text={site.offer} /></dd></div>
             <div><dt>สถานะ</dt><dd>{readiness.label}</dd></div>
           </dl>
           <p className="ledger-narrative">{site.problem}</p>
@@ -99,30 +99,30 @@ export default function HomePage() {
           <p className="ledger-narrative">{site.offerDetail}</p>
           <dl className="ledger-lines">
             <div className="ledger-items">
-              <dt>ขอบเขตตั้งต้น</dt>
-              <dd><ol>{site.scope.map((item, index) => <li key={item}><strong><LangText text={item} /></strong><span aria-hidden="true">2.{index + 1}</span></li>)}</ol></dd>
+              <dt>ขอบเขตที่วางแผนไว้</dt>
+              <dd><ol>{site.scopeLabels.map((item, index) => <li key={item}><strong><LangText text={item} /></strong><span aria-hidden="true">2.{index + 1}</span></li>)}</ol></dd>
             </div>
-            <div><dt>สิ่งที่ต้อง build</dt><dd><LangText text={site.asset} /></dd></div>
-            <div className="ledger-long"><dt>fit ตอนนี้</dt><dd>{site.fit}</dd></div>
+            <div className="ledger-long"><dt>สิ่งที่จะได้</dt><dd><ul className="plain-list">{pseoService.deliverables.map((item) => <li key={item}>{item}</li>)}</ul></dd></div>
+            <div className="ledger-long"><dt>สิ่งที่เรายังไม่อ้าง</dt><dd><ul className="plain-list">{pseoService.evidence.map((item) => <li key={item}>{item}</li>)}</ul></dd></div>
           </dl>
         </section>
 
         <section id="flow" className="ledger-block flow-section" aria-labelledby="flow-title">
-          <div className="ledger-block-head"><span aria-hidden="true">L-03</span><h2 id="flow-title">ขั้นตอนทำงาน</h2></div>
+          <div className="ledger-block-head"><span aria-hidden="true">L-03</span><h2 id="flow-title">เริ่มอย่างไร</h2></div>
           <div className="ledger-schedule">
             <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
           </div>
         </section>
 
         <section id="readiness" className="ledger-block ledger-closing" aria-labelledby="readiness-title">
-          <div className="ledger-block-head"><span aria-hidden="true">L-04</span><h2 id="readiness-title">สถานะที่พูดได้ตรง ๆ</h2></div>
+          <div className="ledger-block-head"><span aria-hidden="true">L-04</span><h2 id="readiness-title">ตอนนี้อยู่ขั้นไหน</h2></div>
           <div className="ledger-closing-body">
             <p>หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p>
             <div className="readiness-note"><strong>{readiness.label}</strong><p>{readiness.note}</p>{/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}<a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a></div>
           </div>
         </section>
 
-        <footer className="site-footer ledger-footer"><span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+        <footer className="site-footer ledger-footer"><span>{site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
       </main>
     </div>
   );
