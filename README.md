@@ -26,6 +26,7 @@ npm run dev        # http://localhost:3010
 
 ```bash
 npm test           # Vitest: site config, robots/sitemap, pSEO data and route, page renders, Sentry scrubbing
+npm run test:e2e   # Playwright journeys in e2e/ on the built site, phone and desktop (also part of npm test)
 npm run lint
 npm run typecheck
 npm run check      # typecheck + static export to out/ (bundled Thai fonts, no network)
