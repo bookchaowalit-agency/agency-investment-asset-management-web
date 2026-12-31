@@ -6,3 +6,6 @@ out
 .env*
 coverage
 *.tsbuildinfo
+
+# browser tests
+/test-results/
