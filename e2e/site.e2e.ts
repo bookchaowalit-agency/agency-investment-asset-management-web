@@ -60,6 +60,33 @@ test("from the services list the visitor opens the service and finds the way bac
   await expect(page).toHaveURL(/\/services\/$/);
 });
 
+test("the service heading never splits ตัดสินใจ or เงินทุน across lines", async ({ page }) => {
+  await open(page, "/services/investment-operating-model/");
+  const heading = page.getByRole("heading", {
+    level: 1,
+    name: "ระบบบันทึกการตัดสินใจลงทุน สำหรับเจ้าของเงินทุน",
+    exact: true,
+  });
+  for (const width of [360, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.evaluate(() => document.fonts.ready);
+    const seen = await heading.evaluate((h1) => ({
+      // An inline element has one box per line it touches.
+      words: [...h1.querySelectorAll("span")].map((s) => [s.textContent, s.getClientRects().length]),
+      over: h1.scrollWidth - h1.clientWidth,
+      pageOver: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    }));
+    expect(seen, `${width}px wide`).toEqual({
+      words: [
+        ["ตัดสินใจ", 1],
+        ["เงินทุน", 1],
+      ],
+      over: 0,
+      pageOver: 0,
+    });
+  }
+});
+
 test("the main button on the home page jumps to the offer, and readiness leads on to all groups", async ({
   page,
 }) => {

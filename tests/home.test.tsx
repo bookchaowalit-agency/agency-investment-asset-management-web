@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import NotFound from "@/app/not-found";
@@ -45,6 +47,15 @@ describe("service page", () => {
     expect(html).toContain(esc(pseoService.readiness));
     expect(html).toContain("ยังไม่รับงานและไม่เก็บข้อมูลผ่านเว็บนี้");
     expect(html).toContain('type="application/ld+json"');
+  });
+
+  it("keeps ตัดสินใจ and เงินทุน whole in the heading without changing its text", async () => {
+    const html = renderToString(await ServicePage({ params: Promise.resolve({ slug: pseoService.slug }) }));
+    const heading = html.match(/<h1[^>]*>(.*?)<\/h1>/)![1];
+    for (const word of ["ตัดสินใจ", "เงินทุน"]) expect(heading).toContain(`<span class="whole-word">${word}</span>`);
+    expect(heading.replace(/<[^>]*>/g, "")).toBe("ระบบบันทึกการตัดสินใจลงทุน สำหรับเจ้าของเงินทุน");
+    const css = readFileSync(join(process.cwd(), "app", "globals.css"), "utf8");
+    expect(css).toContain(".pseo-hero h1 .whole-word { white-space: nowrap; }");
   });
 });
 

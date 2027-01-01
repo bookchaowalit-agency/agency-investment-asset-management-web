@@ -169,6 +169,7 @@ a { color: inherit; }
 .pseo-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: clamp(32px, 7vw, 110px); align-items: end; padding: clamp(58px, 9vw, 126px) 0 clamp(68px, 10vw, 136px); border-bottom: 1px solid var(--line); }
 .pseo-eyebrow { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 .pseo-hero h1 { max-width: 900px; margin: 17px 0 0; font-family: var(--display); font-size: clamp(43px, 7.5vw, 104px); font-weight: 600; letter-spacing: -.07em; line-height: .98; overflow-wrap: anywhere; }
+.pseo-hero h1 .whole-word { white-space: nowrap; }
 .pseo-lede { max-width: 740px; margin: 27px 0 0; color: var(--muted); font-size: clamp(16px, 1.65vw, 20px); line-height: 1.75; }
 .pseo-actions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 31px; }
 .pseo-button { display: inline-flex; align-items: center; gap: 12px; padding: 12px 15px; color: var(--inverse-ink); background: var(--inverse); border: 1px solid var(--inverse); font-size: 13px; font-weight: 700; text-decoration: none; }
