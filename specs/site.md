@@ -15,9 +15,10 @@ tests already hold; it adds no new promise. A named test checks the main part of
 ### AC-02 Service page
 
 - **Given / when:** A visitor follows the service link.
-- **Then:** The page lists the workflow, the deliverables, the evidence boundary and the readiness gate, and carries its structured data.
+- **Then:** The page lists the workflow, the deliverables, the evidence boundary and the readiness gate, and carries its structured data. Its main heading never splits ตัดสินใจ or เงินทุน across two lines.
 - **Checked by:**
   - `tests/home.test.tsx`: "renders the workflow, deliverables, evidence boundary and readiness gate"
+  - `tests/home.test.tsx`: "keeps ตัดสินใจ and เงินทุน whole in the heading without changing its text"
 
 ### AC-03 One service only
 
